@@ -49,11 +49,12 @@
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/logo-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="../style.css?v=7a5e9822">
+<link rel="stylesheet" href="../style.css?v=d5eebfb3">
 </head>
 <body>
 <!-- Wird von fotos.py erzeugt, nicht von Hand ändern. -->
 <header class="kopf">
+  <a class="galerie-knopf" href="../index.html" data-zur-galerie><svg viewBox="0 0 8 32" aria-hidden="true"><polyline points="7,1 1,16 7,31"/></svg><span>Galerie</span></a>
   <a class="name" href="../index.html">Atelier Musiol</a>
   <nav class="kategorien" aria-label="Kategorien"><a href="../index.html#alle">Alle</a><a href="../index.html#portraet">Porträt</a><a href="../index.html#natur">Natur</a><a href="../index.html#experimentelles">Experimentelles</a></nav>
 </header>
@@ -71,7 +72,7 @@
     <figcaption class="angaben">
       <h1>Goldene Stunde am See</h1>
       <span class="ort">Offlumer See, Neuenkirchen</span>
-      <span class="themen">Weitere Fotos: <a href="../thema/offlumer-see-neuenkirchen.html">Offlumer See Neuenkirchen</a> · <a href="../thema/portraetfotografie-steinfurt.html">Porträtfotografie Steinfurt</a></span>
+      <span class="themen"><span class="vorsatz">Weitere Fotos:</span> <a href="../thema/offlumer-see-neuenkirchen.html">Offlumer See Neuenkirchen</a><span class="trenner"> · </span><a href="../thema/portraetfotografie-steinfurt.html">Porträtfotografie Steinfurt</a></span>
       <span class="urheber">Foto: Atelier Musiol<a class="instagram klein" href="https://www.instagram.com/atelier.musiol" target="_blank" rel="noopener" aria-label="Atelier Musiol auf Instagram"><svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
       <circle cx="12" cy="12" r="4.6"/>
@@ -79,7 +80,7 @@
     </svg></a></span>
     </figcaption>
   </figure>
-  <nav class="blaettern" aria-label="Weitere Fotos"><a href="../foto/verborgen-offlumer-see-neuenkirchen.html" rel="prev">‹ Verborgen</a><a href="../index.html">Alle Fotos</a><a href="../foto/muehle-im-abendrot-hollicher-muehle-steinfurt.html" rel="next">Mühle im Abendrot ›</a></nav>
+  <nav class="blaettern" aria-label="Weitere Fotos"><a href="../index.html" data-zur-galerie>Alle Fotos</a></nav>
 </main>
 
 <footer class="fuss">
@@ -96,7 +97,7 @@
 </footer>
 
 <script src="../licht.js?v=d57f1138"></script>
-<script src="../vollbild.js?v=a795b941"></script>
+<script src="../vollbild.js?v=b907560f"></script>
 <script>
 lichtAnbringen(document.getElementById("foto"), document.querySelector("#foto img"),
                { klein: "bilder/goldene-stunde-am-see-offlumer-see-neuenkirchen-beacb939aaef-gross.webp", b: 1600, h: 2400 });

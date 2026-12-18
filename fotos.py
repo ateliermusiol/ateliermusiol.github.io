@@ -332,7 +332,13 @@ def seitenfuss(skript, vollbild=False):
 def kopfzeile(liste):
     links = "".join(f'<a href="../index.html#{kurzname(k)}">{e(k)}</a>'
                     for k in KATEGORIEN if any(k in f["kategorien"] for f in liste))
+    # Schlanker Knopf oben links zurück zur Galerie (vollbild.js lässt die Galerie
+    # dann genau beim zuletzt angesehenen Foto stehen).
+    zurueck = ('<a class="galerie-knopf" href="../index.html" data-zur-galerie>'
+               '<svg viewBox="0 0 8 32" aria-hidden="true"><polyline points="7,1 1,16 7,31"/></svg>'
+               '<span>Galerie</span></a>')
     return f"""<header class="kopf">
+  {zurueck}
   <a class="name" href="../index.html">Atelier Musiol</a>
   <nav class="kategorien" aria-label="Kategorien"><a href="../index.html#alle">Alle</a>{links}</nav>
 </header>
@@ -393,14 +399,7 @@ def seiten_erzeugen(liste):
             beschreibung = " ".join(f["text"].split()) + " – " + beschreibung
         url = f"{ADRESSE}/{f['seite']}"
         json_ld = {"@context": "https://schema.org", **bild_daten(f, name), "description": beschreibung}
-        vor = liste[nr - 1] if nr > 0 else None
-        nach = liste[nr + 1] if nr + 1 < len(liste) else None
-        blaettern = ""
-        if vor:
-            blaettern += f'<a href="../{vor["seite"]}" rel="prev">‹ {e(vor["titel"] or "Foto")}</a>'
-        blaettern += '<a href="../index.html">Alle Fotos</a>'
-        if nach:
-            blaettern += f'<a href="../{nach["seite"]}" rel="next">{e(nach["titel"] or "Foto")} ›</a>'
+        blaettern = '<a href="../index.html" data-zur-galerie>Alle Fotos</a>'
         # Pfeile am Foto: blättern im Kreis, nach dem letzten kommt wieder das erste.
         pfeile = ""
         if len(liste) > 1:
@@ -414,7 +413,7 @@ def seiten_erzeugen(liste):
         ort = f'\n      <span class="ort">{e(f["ort"])}</span>' if f["ort"] else ""
         themen = ""
         if f["themen"]:
-            themen = '\n      <span class="themen">Weitere Fotos: ' + " · ".join(
+            themen = '\n      <span class="themen"><span class="vorsatz">Weitere Fotos:</span> ' + '<span class="trenner"> · </span>'.join(
                 f'<a href="../thema/{kurzname(t)}.html">{e(t)}</a>' for t in f["themen"]) + "</span>"
         seite = seitenkopf(f"{name} | Atelier Musiol – Fotografie", beschreibung, url,
                            f"{ADRESSE}/{f['gross']}", f["b"], f["h"], name, json_ld) + kopf + f"""

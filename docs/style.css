@@ -62,6 +62,25 @@ a { color: inherit; text-underline-offset: 6px; }
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
   background: linear-gradient(90deg, transparent, rgb(234 227 216 / .5) 18%, rgb(234 227 216 / .5) 82%, transparent);
 }
+/* Knopf oben links zurück zur Galerie: klein, gedeckt, mit feinem Pfeil wie am Foto */
+.kopf { position: relative; }
+.galerie-knopf {
+  position: absolute; z-index: 5;
+  top: calc(clamp(10px, 1.6vw, 22px) + env(safe-area-inset-top));
+  left: calc(clamp(10px, 2vw, 32px) + env(safe-area-inset-left));
+  display: flex; align-items: center; gap: 9px; padding: 8px 6px;
+  font: 500 13px/1 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: .24em; text-transform: uppercase; text-decoration: none;
+  color: rgb(167 157 143 / .85);
+  transition: color .3s ease, text-shadow .3s ease;
+}
+.galerie-knopf svg { width: 6px; height: 22px; overflow: visible; }
+.galerie-knopf polyline { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.galerie-knopf:hover, .galerie-knopf:focus-visible {
+  color: #F6EEE2;
+  text-shadow: 0 0 6px rgb(255 226 186 / .4), 0 0 20px rgb(255 180 110 / .35);
+}
+
 /* Kategorien: schlichte Antiqua in Großbuchstaben als Gegenstück zur Schreibschrift */
 .kategorien {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 4px clamp(18px, 2.6vw, 40px);
@@ -205,7 +224,11 @@ a { color: inherit; text-underline-offset: 6px; }
 .angaben h1 { margin: 0; font-size: 20px; line-height: 1.4; }
 .angaben .ort { display: block; margin-top: 6px; color: var(--leise); font-size: 19px; letter-spacing: .04em; }
 .angaben p { margin: 12px 0 0; white-space: pre-line; color: #CFC6B9; font-size: 19px; }
-.angaben .urheber { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 14px; color: #6F675D; font-size: 13px; letter-spacing: .04em; }
+/* „Foto: Atelier Musiol“ steht genau in der Mitte; das Instagram-Zeichen hängt rechts daneben,
+   ohne die Mitte zu verschieben. */
+.angaben .urheber { display: block; margin-top: 14px; color: #6F675D; font-size: 13px; letter-spacing: .04em; line-height: 30px; }
+.angaben .urheber .instagram.klein { position: absolute; display: inline-grid; margin-left: 6px; }
+.angaben .themen a { white-space: nowrap; }
 .instagram.klein { width: 30px; height: 30px; color: var(--leise); transition: color .3s ease; }
 .instagram.klein svg { width: 17px; stroke-width: 1.4; }
 .instagram.klein:hover { color: var(--schrift); }
@@ -269,10 +292,18 @@ a { color: inherit; text-underline-offset: 6px; }
 .vollbild .zu:hover { background: #2A2723; }
 
 @media (max-width: 640px) {
+  .galerie-knopf { font-size: 11px; letter-spacing: .2em; gap: 7px; }
+  .galerie-knopf svg { height: 18px; }
+  .kopf:has(.galerie-knopf) { padding-top: 46px; }
   /* Handy: Pfeile links und rechts neben dem Titel unter dem Foto */
   .pfeil { top: calc(100% + 48px); width: 40px; height: 56px; }
-  .pfeil.zurueck { right: auto; left: -10px; }
-  .pfeil.weiter { left: auto; right: -10px; }
+  /* immer am Bildschirmrand, egal wie breit das Foto ist (das Foto steht mittig) */
+  .pfeil.zurueck { right: auto; left: calc(50% - 50vw + 6px); }
+  .pfeil.weiter { left: auto; right: calc(50% - 50vw + 6px); }
+  /* „Weitere Fotos:“ in eine eigene Zeile, darunter jedes Thema in einer eigenen Zeile */
+  .angaben .themen .vorsatz, .angaben .themen a { display: block; width: fit-content; margin-inline: auto; }
+  .angaben .themen a { margin-top: 4px; }
+  .angaben .themen .trenner { display: none; }
   .pfeil svg { width: 8px; height: 32px; }
   .einzeln .angaben { padding-inline: 32px; }
   /* Menü auf dem Handy in einer Zeile */

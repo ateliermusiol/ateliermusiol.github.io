@@ -103,6 +103,37 @@ function zeigeGalerie() {
 }
 
 zeigeGalerie();
+
+// Zurück von einer Foto-Seite: das zuletzt angesehene Foto mittig zeigen.
+// Liegt es nicht in der gewählten Kategorie (weitergeblättert), dann unter "Alle".
+let zuletzt = null;
+try {
+  zuletzt = sessionStorage.getItem("zuletzt");
+  sessionStorage.removeItem("zuletzt");
+} catch { /* ohne Speicher nichts tun */ }
+if (zuletzt) {
+  const finde = () => galerie.querySelector(`a.foto[href="${CSS.escape(zuletzt)}"]`);
+  if (!finde() && location.hash && location.hash !== "#alle") {
+    history.replaceState(null, "", "#alle");
+    zeigeGalerie();
+  }
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  // Nur so lange nachjustieren, bis man selbst scrollt.
+  let selbst = false;
+  for (const art of ["wheel", "touchstart", "keydown"]) {
+    window.addEventListener(art, () => { selbst = true; }, { once: true, passive: true });
+  }
+  const mittig = () => { if (!selbst) finde()?.scrollIntoView({ block: "center" }); };
+  mittig();
+  document.fonts?.ready.then(mittig);
+  window.addEventListener("load", mittig, { once: true });
+}
+// Merken, aus welcher Kategorie man ein Foto geöffnet hat.
+galerie.addEventListener("click", (e) => {
+  if (!e.target.closest("a.foto")) return;
+  try { sessionStorage.setItem("kategorie", location.hash); } catch { /* egal */ }
+});
+
 window.addEventListener("hashchange", () => {
   zeigeGalerie();
   window.scrollTo(0, 0);

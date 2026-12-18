@@ -73,6 +73,21 @@
     if (!document.fullscreenElement) schliessen();
   });
 
+  // Zurück zur Galerie: in derselben Kategorie wie vorher, und die Galerie
+  // zeigt das Foto, das man zuletzt angesehen hat, mittig (galerie.js).
+  for (const link of document.querySelectorAll("[data-zur-galerie]")) {
+    link.addEventListener("click", (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      let kategorie = "";
+      try {
+        sessionStorage.setItem("zuletzt", "foto/" + location.pathname.split("/").pop());
+        kategorie = sessionStorage.getItem("kategorie") || "";
+      } catch { /* ohne Speicher einfach zur Galerie */ }
+      e.preventDefault();
+      location.href = "../" + kategorie;
+    });
+  }
+
   // Blättern: Pfeiltasten am PC, Wischen auf dem Handy (nicht im Vollbild, nicht beim Zoomen).
   const gehe = (richtung) => {
     const pfeil = document.querySelector(`.pfeil.${richtung}`);
