@@ -329,17 +329,17 @@ window.FOTOS = [
   ]
  },
  {
-  "klein": "bilder/manchmal-sind-es-die-kleinen-dinge-bad-bentheim-9982158a0c2f-klein.webp",
-  "gross": "bilder/manchmal-sind-es-die-kleinen-dinge-bad-bentheim-9982158a0c2f-gross.webp",
+  "klein": "bilder/es-sind-die-kleinen-dinge-bad-bentheim-9982158a0c2f-klein.webp",
+  "gross": "bilder/es-sind-die-kleinen-dinge-bad-bentheim-9982158a0c2f-gross.webp",
   "b": 1600,
   "h": 2400,
-  "titel": "Manchmal sind es die kleinen Dinge",
+  "titel": "Es sind die kleinen Dinge",
   "ort": "Bad Bentheim",
   "text": "",
   "kategorien": [
    "Experimentelles"
   ],
-  "seite": "foto/manchmal-sind-es-die-kleinen-dinge-bad-bentheim.html",
+  "seite": "foto/es-sind-die-kleinen-dinge-bad-bentheim.html",
   "themen": [
    "Weihnachtsmarkt Bad Bentheim"
   ]
