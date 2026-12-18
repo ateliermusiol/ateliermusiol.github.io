@@ -179,6 +179,27 @@ a { color: inherit; text-underline-offset: 6px; }
 .einzeln .foto:hover { top: 0; }
 .einzeln .foto img { height: auto; }
 .angaben { width: min(62ch, 100%); margin-top: 34px; text-align: center; }
+
+/* Pfeile zum Blättern links und rechts vom Foto: so fein wie der Strich unter dem Namen */
+.einzeln .foto { --pfeil-abstand: clamp(14px, 2.6vw, 48px); }
+.pfeil {
+  position: absolute; z-index: 2; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 40px; height: 84px;
+  color: rgb(234 227 216 / .55); cursor: pointer;
+  transition: color .3s ease, filter .3s ease;
+}
+.pfeil.zurueck { right: calc(100% + var(--pfeil-abstand)); }
+.pfeil.weiter { left: calc(100% + var(--pfeil-abstand)); }
+.pfeil svg { width: 11px; height: 44px; overflow: visible; }
+.pfeil polyline { fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.pfeil:hover, .pfeil:focus-visible {
+  color: #F6EEE2;
+  filter: drop-shadow(0 0 3px rgb(255 226 186 / .55)) drop-shadow(0 0 10px rgb(255 180 110 / .4));
+}
+@media (min-width: 641px) {
+  /* Platz für die Pfeile neben dem Foto lassen */
+  .einzeln .foto { width: min(100%, 100% - 2 * (40px + var(--pfeil-abstand)) + 2 * var(--rand), (100vh - 240px) * var(--r), var(--b) * 1px); }
+}
 .angaben h1 { margin: 0; font-size: 20px; line-height: 1.4; }
 .angaben .ort { display: block; margin-top: 6px; color: var(--leise); font-size: 19px; letter-spacing: .04em; }
 .angaben p { margin: 12px 0 0; white-space: pre-line; color: #CFC6B9; font-size: 19px; }
@@ -243,6 +264,12 @@ a { color: inherit; text-underline-offset: 6px; }
 .vollbild .zu:hover { background: #2A2723; }
 
 @media (max-width: 640px) {
+  /* Handy: Pfeile links und rechts neben dem Titel unter dem Foto */
+  .pfeil { top: calc(100% + 48px); width: 40px; height: 56px; }
+  .pfeil.zurueck { right: auto; left: -10px; }
+  .pfeil.weiter { left: auto; right: -10px; }
+  .pfeil svg { width: 8px; height: 32px; }
+  .einzeln .angaben { padding-inline: 32px; }
   /* Menü auf dem Handy in einer Zeile */
   .kopf { padding-inline: 12px; }
   .kategorien { font-size: min(13px, 3.45vw); letter-spacing: .12em; gap: 4px 12px; }

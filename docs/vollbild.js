@@ -1,6 +1,7 @@
 // Foto-Seiten: Antippen des Fotos zeigt es bildschirmfüllend auf Schwarz.
 // Erneutes Tippen, das ✕ oder die Esc-Taste schließt es wieder.
 // Wo der Browser es erlaubt (PC, Android), verschwinden dabei auch Adressleiste und Ränder.
+// Außerdem: Blättern zum nächsten/vorherigen Foto mit den Pfeiltasten und per Wischen.
 (() => {
   const bild = document.querySelector("#foto img");
   if (!bild) return;
@@ -50,5 +51,27 @@
   // Esc beendet zuerst das echte Vollbild – dann auch die Ansicht schließen.
   document.addEventListener("fullscreenchange", () => {
     if (!document.fullscreenElement) schliessen();
+  });
+
+  // Blättern: Pfeiltasten am PC, Wischen auf dem Handy (nicht im Vollbild, nicht beim Zoomen).
+  const gehe = (richtung) => {
+    const pfeil = document.querySelector(`.pfeil.${richtung}`);
+    if (pfeil) location.href = pfeil.href;
+  };
+  document.addEventListener("keydown", (e) => {
+    if (fenster.open || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowLeft") gehe("zurueck");
+    if (e.key === "ArrowRight") gehe("weiter");
+  });
+  let start = null;
+  document.addEventListener("touchstart", (e) => {
+    start = !fenster.open && e.touches.length === 1 ? e.touches[0] : null;
+  }, { passive: true });
+  document.addEventListener("touchend", (e) => {
+    if (!start || (window.visualViewport && visualViewport.scale > 1.05)) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) gehe(dx < 0 ? "weiter" : "zurueck");
   });
 })();

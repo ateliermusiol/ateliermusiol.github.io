@@ -248,6 +248,18 @@ def kategorien_lesen(name, angabe):
 ART = {"Porträt": "Porträtfoto", "Natur": "Naturfoto"}
 THEMEN = DOCS / "thema"           # eine Sammelseite je Thema (z. B. Weihnachtsmarkt Bad Bentheim)
 e = lambda t: html.escape(t, quote=True)
+def pfeil_svg(richtung):
+    """Filigraner Pfeil wie der Strich unter dem Namen: 1 px, weit geöffnet (rund 130°),
+    an den Enden weich auslaufend, an der Spitze am hellsten."""
+    punkte = "1,1 15,32 1,63" if richtung == "weiter" else "15,1 1,32 15,63"
+    return (f'<svg viewBox="0 0 16 64" aria-hidden="true"><defs>'
+            f'<linearGradient id="verlauf-{richtung}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64">'
+            f'<stop offset="0" stop-color="currentColor" stop-opacity="0"/>'
+            f'<stop offset=".3" stop-color="currentColor"/><stop offset=".7" stop-color="currentColor"/>'
+            f'<stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>'
+            f'<polyline points="{punkte}" stroke="url(#verlauf-{richtung})"/></svg>')
+
+
 INSTAGRAM_SVG = """<svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
       <circle cx="12" cy="12" r="4.6"/>
@@ -389,6 +401,15 @@ def seiten_erzeugen(liste):
         blaettern += '<a href="../index.html">Alle Fotos</a>'
         if nach:
             blaettern += f'<a href="../{nach["seite"]}" rel="next">{e(nach["titel"] or "Foto")} ›</a>'
+        # Pfeile am Foto: blättern im Kreis, nach dem letzten kommt wieder das erste.
+        pfeile = ""
+        if len(liste) > 1:
+            links, rechts = liste[nr - 1], liste[(nr + 1) % len(liste)]
+            pfeile = (f'\n      <a class="pfeil zurueck" href="../{links["seite"]}" '
+                      f'aria-label="Vorheriges Foto: {e(links["titel"] or "Foto")}">{pfeil_svg("zurueck")}</a>'
+                      f'\n      <a class="pfeil weiter" href="../{rechts["seite"]}" '
+                      f'aria-label="Nächstes Foto: {e(rechts["titel"] or "Foto")}">{pfeil_svg("weiter")}</a>'
+                      f'\n      <link rel="prefetch" href="../{rechts["seite"]}">')
         text = f'\n      <p>{e(f["text"])}</p>' if f["text"] else ""
         ort = f'\n      <span class="ort">{e(f["ort"])}</span>' if f["ort"] else ""
         themen = ""
@@ -402,7 +423,7 @@ def seiten_erzeugen(liste):
     <div class="foto" id="foto" style="--r: {f['b'] / f['h']:.5f}; --b: {f['b']}">
       <img src="../{f['gross']}" srcset="{srcset(f)}"
            sizes="(max-width: 640px) 100vw, 80vw" width="{f['b']}" height="{f['h']}"
-           alt="{e(name)}" fetchpriority="high">
+           alt="{e(name)}" fetchpriority="high">{pfeile}
     </div>
     <figcaption class="angaben">
       <h1>{e(titel)}</h1>{ort}{text}{themen}
