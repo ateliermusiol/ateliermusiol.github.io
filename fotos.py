@@ -427,7 +427,7 @@ def seiten_erzeugen(liste):
     </div>
     <figcaption class="angaben">
       <h1>{e(titel)}</h1>{ort}{text}{themen}
-      <span class="urheber">Foto: Atelier Musiol</span>
+      <span class="urheber">Foto: Atelier Musiol<a class="instagram klein" href="https://www.instagram.com/atelier.musiol" target="_blank" rel="noopener" aria-label="Atelier Musiol auf Instagram">{INSTAGRAM_SVG}</a></span>
     </figcaption>
   </figure>
   <nav class="blaettern" aria-label="Weitere Fotos">{blaettern}</nav>

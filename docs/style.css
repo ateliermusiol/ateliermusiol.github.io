@@ -175,7 +175,9 @@ a { color: inherit; text-underline-offset: 6px; }
 /* Eigene Seite eines Fotos (foto/….html) */
 .einzeln { display: flex; flex-direction: column; align-items: center; padding-top: clamp(8px, 2vw, 28px); }
 .einzeln figure { margin: 0; width: 100%; display: flex; flex-direction: column; align-items: center; }
-.einzeln .foto { width: min(100%, (100vh - 240px) * var(--r), var(--b) * 1px); cursor: default; }
+/* --platz: so hoch darf das Foto sein, damit vom Namen bis „Foto: Atelier Musiol“
+   alles auf einen Bildschirm passt (vollbild.js misst das aus). */
+.einzeln .foto { width: min(100%, var(--platz, 100vh - 240px) * var(--r), var(--b) * 1px); cursor: default; }
 .einzeln .foto:hover { top: 0; }
 .einzeln .foto img { height: auto; }
 .angaben { width: min(62ch, 100%); margin-top: 34px; text-align: center; }
@@ -198,12 +200,15 @@ a { color: inherit; text-underline-offset: 6px; }
 }
 @media (min-width: 641px) {
   /* Platz für die Pfeile neben dem Foto lassen */
-  .einzeln .foto { width: min(100%, 100% - 2 * (40px + var(--pfeil-abstand)) + 2 * var(--rand), (100vh - 240px) * var(--r), var(--b) * 1px); }
+  .einzeln .foto { width: min(100%, 100% - 2 * (40px + var(--pfeil-abstand)) + 2 * var(--rand), var(--platz, 100vh - 240px) * var(--r), var(--b) * 1px); }
 }
 .angaben h1 { margin: 0; font-size: 20px; line-height: 1.4; }
 .angaben .ort { display: block; margin-top: 6px; color: var(--leise); font-size: 19px; letter-spacing: .04em; }
 .angaben p { margin: 12px 0 0; white-space: pre-line; color: #CFC6B9; font-size: 19px; }
-.angaben .urheber { display: block; margin-top: 14px; color: #6F675D; font-size: 13px; letter-spacing: .04em; }
+.angaben .urheber { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 14px; color: #6F675D; font-size: 13px; letter-spacing: .04em; }
+.instagram.klein { width: 30px; height: 30px; color: var(--leise); transition: color .3s ease; }
+.instagram.klein svg { width: 17px; stroke-width: 1.4; }
+.instagram.klein:hover { color: var(--schrift); }
 .angaben .themen { display: block; margin-top: 14px; color: var(--leise); font-size: 15px; }
 .angaben .themen a { color: var(--schrift); text-underline-offset: 4px; text-decoration-color: rgb(234 227 216 / .35); }
 .angaben .themen a:hover { text-decoration-color: currentColor; }

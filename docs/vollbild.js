@@ -6,6 +6,26 @@
   const bild = document.querySelector("#foto img");
   if (!bild) return;
 
+  // Foto so groß machen, dass vom Namen oben bis „Foto: Atelier Musiol“ alles
+  // ohne Scrollen auf den Bildschirm passt.
+  const seite = document.querySelector(".einzeln");
+  const foto = document.getElementById("foto");
+  const angaben = document.querySelector(".angaben");
+  let breiteVorher = 0, hoeheVorher = 0;
+  function einpassen() {
+    const hoehe = window.innerHeight, breite = window.innerWidth;
+    // Auf dem Handy ändert sich die Höhe beim Scrollen (Adressleiste) – das ignorieren.
+    if (breite === breiteVorher && Math.abs(hoehe - hoeheVorher) < 140) return;
+    breiteVorher = breite; hoeheVorher = hoehe;
+    const oben = foto.getBoundingClientRect().top + window.scrollY;
+    const abstand = parseFloat(getComputedStyle(angaben).marginTop) || 0;
+    const unten = angaben.offsetHeight + abstand + 18;
+    seite.style.setProperty("--platz", `${Math.max(220, hoehe - oben - unten)}px`);
+  }
+  einpassen();
+  window.addEventListener("resize", einpassen);
+  document.fonts?.ready.then(() => { breiteVorher = 0; einpassen(); });
+
   const fenster = document.createElement("dialog");
   fenster.className = "vollbild";
   fenster.setAttribute("aria-label", "Vollbild");
