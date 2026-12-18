@@ -294,7 +294,8 @@ def seitenkopf(titel, beschreibung, url, bild, b, h, bild_alt, json_ld):
 """
 
 
-def seitenfuss(skript):
+def seitenfuss(skript, vollbild=False):
+    vollbild = '\n<script src="../vollbild.js"></script>' if vollbild else ""
     return f"""
 <footer class="fuss">
   <a class="instagram" href="https://www.instagram.com/atelier.musiol" target="_blank" rel="noopener" aria-label="Atelier Musiol auf Instagram">
@@ -305,7 +306,7 @@ def seitenfuss(skript):
   <a href="../datenschutz.html">Datenschutz</a>
 </footer>
 
-<script src="../licht.js"></script>
+<script src="../licht.js"></script>{vollbild}
 <script>
 {skript}
 </script>
@@ -411,7 +412,7 @@ def seiten_erzeugen(liste):
   <nav class="blaettern" aria-label="Weitere Fotos">{blaettern}</nav>
 </main>
 """ + seitenfuss(f'lichtAnbringen(document.getElementById("foto"), document.querySelector("#foto img"),\n'
-                 f'               {{ klein: "{f["gross"]}", b: {f["b"]}, h: {f["h"]} }});')
+                 f'               {{ klein: "{f["gross"]}", b: {f["b"]}, h: {f["h"]} }});', vollbild=True)
         ziel = DOCS / f["seite"]
         schreiben(ziel, seite)
         geschrieben.add(ziel)
@@ -549,10 +550,10 @@ def versionen_setzen():
     (z. B. style.css?v=1a2b3c4d). Ändert sich eine Datei, ändert sich die Version,
     und Handys laden sie neu, statt die alte aus ihrem Zwischenspeicher zu nehmen."""
     versionen = {name: hashlib.sha256((DOCS / name).read_bytes()).hexdigest()[:8]
-                 for name in ("style.css", "fotos.js", "licht.js", "galerie.js")}
+                 for name in ("style.css", "fotos.js", "licht.js", "galerie.js", "vollbild.js")}
     for seite in [*DOCS.glob("*.html"), *SEITEN.glob("*.html"), *THEMEN.glob("*.html")]:
         alt = seite.read_text("utf-8")
-        neu = re.sub(r'(href|src)="((?:\.\./)?)(style\.css|fotos\.js|licht\.js|galerie\.js)(\?v=[0-9a-f]*)?"',
+        neu = re.sub(r'(href|src)="((?:\.\./)?)(style\.css|fotos\.js|licht\.js|galerie\.js|vollbild\.js)(\?v=[0-9a-f]*)?"',
                      lambda m: f'{m[1]}="{m[2]}{m[3]}?v={versionen[m[3]]}"', alt)
         if neu != alt:
             seite.write_text(neu, "utf-8")

@@ -2,12 +2,8 @@ const fotos = window.FOTOS || [];
 const kategorien = window.KATEGORIEN || [];
 const $ = (id) => document.getElementById(id);
 const galerie = $("galerie");
-const ansicht = $("ansicht");
-const gross = $("gross");
 
 let sichtbar = [];  // Nummern der Fotos, die gerade gezeigt werden
-let aktuell = 0;    // Position in "sichtbar"
-let knoepfe = [];
 
 const beschreibung = (i) => [fotos[i].titel || `Foto ${i + 1}`, (fotos[i].themen || [])[0] || fotos[i].ort]
   .filter(Boolean).join(" – ");
@@ -43,8 +39,7 @@ function baueWerk(pos, breite) {
   if (istHoch(i)) werk.classList.add("hoch");
   if (pos % 2) werk.classList.add("versetzt");
 
-  // Ein Link zur eigenen Seite des Fotos (für Google und zum Teilen);
-  // ein normaler Klick öffnet aber wie gewohnt die Großansicht.
+  // Ein Klick führt zur eigenen Seite des Fotos (mit Licht und Unterschrift).
   const knopf = document.createElement("a");
   knopf.href = foto.seite;
   knopf.className = "foto";
@@ -60,14 +55,6 @@ function baueWerk(pos, breite) {
 
   knopf.append(bild);
   lichtAnbringen(knopf, bild, foto);
-  knopf.addEventListener("click", (e) => {
-    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    zeige(pos);
-    ansicht.showModal();
-    document.documentElement.style.overflow = "hidden";
-  });
-  knoepfe[pos] = knopf;
   werk.append(knopf);
 
   if (foto.titel || foto.ort) {
@@ -98,7 +85,6 @@ function zeigeGalerie() {
   }
   document.title = name ? `${name} – Atelier Musiol` : "Atelier Musiol – Fotografie in Steinfurt & Münsterland";
 
-  knoepfe = [];
   galerie.replaceChildren();
   for (let pos = 0, nr = 0; pos < sichtbar.length; nr++) {
     const hier = istHoch(sichtbar[pos]);
@@ -118,60 +104,6 @@ function zeigeGalerie() {
 
 zeigeGalerie();
 window.addEventListener("hashchange", () => {
-  if (ansicht.open) ansicht.close();
   zeigeGalerie();
   window.scrollTo(0, 0);
-});
-
-function zeige(pos) {
-  aktuell = (pos + sichtbar.length) % sichtbar.length;
-  const foto = fotos[sichtbar[aktuell]];
-  gross.style.setProperty("--r", foto.b / foto.h);
-  gross.style.setProperty("--b", foto.b);
-  gross.alt = beschreibung(sichtbar[aktuell]);
-
-  // Erst die Vorschau zeigen, dann gegen das große Bild tauschen.
-  gross.src = foto.klein;
-  const laden = new Image();
-  laden.onload = () => { if (fotos[sichtbar[aktuell]] === foto) gross.src = foto.gross; };
-  laden.src = foto.gross;
-
-  $("titel").textContent = foto.titel;
-  $("ort").textContent = foto.ort;
-  $("text").textContent = foto.text;
-  ansicht.scrollTop = 0;
-
-  // Das nächste Bild schon im Hintergrund laden.
-  new Image().src = fotos[sichtbar[(aktuell + 1) % sichtbar.length]].gross;
-}
-
-ansicht.querySelector(".zu").addEventListener("click", () => ansicht.close());
-ansicht.querySelector(".zurueck").addEventListener("click", () => zeige(aktuell - 1));
-ansicht.querySelector(".weiter").addEventListener("click", () => zeige(aktuell + 1));
-ansicht.addEventListener("click", (e) => { if (e.target === ansicht) ansicht.close(); });
-ansicht.addEventListener("close", () => {
-  document.documentElement.style.overflow = "";
-  const knopf = knoepfe[aktuell];
-  if (!knopf) return;
-  knopf.focus({ preventScroll: true });
-  knopf.scrollIntoView({ block: "nearest" });
-});
-ansicht.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowLeft") zeige(aktuell - 1);
-  if (e.key === "ArrowRight") zeige(aktuell + 1);
-});
-
-// Wischen auf dem Handy; Zoomen mit zwei Fingern bleibt unberührt.
-let start = null;
-ansicht.addEventListener("touchstart", (e) => {
-  start = e.touches.length === 1 ? e.touches[0] : null;
-}, { passive: true });
-ansicht.addEventListener("touchend", (e) => {
-  if (!start || (window.visualViewport && visualViewport.scale > 1.05)) return;
-  const dx = e.changedTouches[0].clientX - start.clientX;
-  const dy = e.changedTouches[0].clientY - start.clientY;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
-    zeige(aktuell + (dx < 0 ? 1 : -1));
-  }
-  start = null;
 });

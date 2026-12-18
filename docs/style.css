@@ -14,7 +14,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
 
 :root {
   color-scheme: dark;
-  --grund: #080808;      /* Hintergrund der Seite und der Großansicht */
+  --grund: #080808;      /* Hintergrund der Seite */
   --schrift: #EAE3D8;
   --leise: #A79D8F;
   --rand: clamp(20px, 5vw, 88px);
@@ -95,7 +95,7 @@ a { color: inherit; text-underline-offset: 6px; }
 .instagram:hover svg { transform: scale(1.1); }
 /* Schwebender Instagram-Knopf: unten rechts, gut mit dem Daumen erreichbar,
    hält Abstand zu Notch und Home-Leiste. Nur das Zeichen, ohne Kreis; ein weicher
-   dunkler Schatten hält es auch über hellen Fotos lesbar. Die Großansicht liegt darüber. */
+   dunkler Schatten hält es auch über hellen Fotos lesbar. Das Vollbild liegt darüber. */
 .instagram.schwebend {
   position: fixed; z-index: 40;
   right: calc(14px + env(safe-area-inset-right));
@@ -163,9 +163,9 @@ a { color: inherit; text-underline-offset: 6px; }
 .foto:hover { top: -6px; }
 /* Bildunterschrift wie ein Ausstellungsschild: Titel gesperrt in Großbuchstaben
    (wie das Menü), der Ort ruhig darunter, beides in Cormorant Garamond. */
-.werk figcaption, .angaben, .ansicht figcaption { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; }
+.werk figcaption, .angaben { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; }
 .werk figcaption { position: relative; margin-top: 30px; color: var(--leise); line-height: 1.5; }
-.werk figcaption b, .ansicht strong, .angaben h1 {
+.werk figcaption b, .angaben h1 {
   display: block; color: var(--schrift); font-weight: 500;
   letter-spacing: .2em; text-transform: uppercase;
 }
@@ -225,39 +225,22 @@ a { color: inherit; text-underline-offset: 6px; }
 .blaettern a { padding: 6px 4px; color: var(--leise); text-decoration: none; transition: color .3s ease; }
 .blaettern a:hover { color: #F6EEE2; }
 
-/* Großansicht */
-.ansicht {
-  width: 100%; height: 100%; max-width: none; max-height: none;
-  margin: 0; padding: 0; border: 0;
-  background: var(--grund); color: var(--schrift);
-  overflow-y: auto; overscroll-behavior: contain;
-  scrollbar-color: #4A453E var(--grund);
+/* Vollbild auf den Foto-Seiten (vollbild.js): Foto auf Schwarz, so groß es passt */
+.einzeln .foto img { cursor: zoom-in; }
+.vollbild {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: #000; color: var(--schrift);
+  place-items: center; cursor: zoom-out;
 }
-.ansicht[open] { display: grid; }
-.ansicht figure { margin: auto; padding: 56px 0 32px; }
-.ansicht img {
-  display: block; margin: 0 auto;
-  width: min(100vw - 2 * var(--seite), (100vh - 200px) * var(--r), var(--b) * 1px);
-  aspect-ratio: var(--r);
-  --seite: 84px;
+.vollbild[open] { display: grid; }
+.vollbild::backdrop { background: #000; }
+.vollbild img { display: block; max-width: 100vw; max-height: 100vh; max-height: 100dvh; width: auto; height: auto; }
+.vollbild .zu {
+  position: fixed; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right));
+  width: 48px; height: 48px; border: 0; border-radius: 50%;
+  background: rgb(8 8 8 / .55); color: inherit; font: 32px/1 Georgia, serif; cursor: pointer;
 }
-.ansicht figcaption {
-  width: min(62ch, 100vw - 40px); min-height: 56px;
-  margin: 18px auto 0; text-align: center;
-}
-.ansicht strong { font-size: 16px; line-height: 1.4; }
-.ansicht figcaption span { display: block; margin-top: 4px; color: var(--leise); font-size: 18px; letter-spacing: .04em; }
-.ansicht figcaption p { margin: 10px 0 0; white-space: pre-line; font-size: 19px; }
-.ansicht figcaption :empty { display: none; }
-.ansicht button {
-  position: fixed; z-index: 1; width: 52px; height: 52px;
-  border: 0; border-radius: 50%; background: rgb(8 8 8 / .6);
-  color: inherit; font: 34px/1 Georgia, serif; cursor: pointer;
-}
-.ansicht button:hover { background: #2A2723; }
-.zu { top: 12px; right: 16px; }
-.zurueck { left: 16px; top: calc(50% - 26px); }
-.weiter { right: 16px; top: calc(50% - 26px); }
+.vollbild .zu:hover { background: #2A2723; }
 
 @media (max-width: 640px) {
   /* Menü auf dem Handy in einer Zeile */
@@ -269,9 +252,6 @@ a { color: inherit; text-underline-offset: 6px; }
   .reihe .werk.hoch { width: 82%; }
   .reihe .werk.versetzt { align-self: flex-end; }
   .werk figcaption { margin-top: 18px; }
-  .ansicht img { --seite: 0px; }
-  .zurueck, .weiter { top: auto; bottom: 12px; }
-  .ansicht figure { padding-bottom: 76px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
