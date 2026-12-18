@@ -1,0 +1,6 @@
+# Originale bleiben nur auf dem PC
+/originale/
+/.venv/
+__pycache__/
+/aussortiert/
+/umbenennung.txt

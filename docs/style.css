@@ -1,0 +1,272 @@
+@font-face {
+  font-family: "Pinyon Script";
+  src: url("schrift/pinyon-script.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("schrift/cormorant-garamond.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+html, body { overflow-x: hidden; overflow-x: clip; }
+
+:root {
+  color-scheme: dark;
+  --grund: #080808;      /* Hintergrund der Seite und der Großansicht */
+  --schrift: #EAE3D8;
+  --leise: #A79D8F;
+  --rand: clamp(20px, 5vw, 88px);
+}
+
+html { scrollbar-color: #4A453E var(--grund); }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--grund);
+  color: var(--schrift);
+  font: 17px/1.6 Optima, Candara, "Gill Sans", "Segoe UI", sans-serif;
+}
+
+main { flex: 1; padding: 0 var(--rand); }
+
+a { color: inherit; text-underline-offset: 6px; }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.unsichtbar {
+  position: absolute; width: 1px; height: 1px; margin: 0;
+  overflow: hidden; clip-path: inset(50%);
+}
+
+/* Kopf und Fuß */
+.kopf {
+  display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 1.3vw, 18px);
+  padding: clamp(36px, 6vw, 80px) var(--rand) clamp(28px, 4vw, 56px);
+}
+.name {
+  font: clamp(48px, 6vw, 92px)/1.15 "Pinyon Script", cursive;
+  text-decoration: none; white-space: nowrap;
+  /* Elfenbein-Tinte: schlicht, wie mit heller Tinte geschrieben. */
+  color: #EDE4D3;
+}
+/* Feiner Unterstrich unter dem Namen, über die ganze Breite, an den Enden weich auslaufend */
+.name { position: relative; padding-bottom: .12em; }
+.name::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(234 227 216 / .5) 18%, rgb(234 227 216 / .5) 82%, transparent);
+}
+/* Kategorien: schlichte Antiqua in Großbuchstaben als Gegenstück zur Schreibschrift */
+.kategorien {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px clamp(18px, 2.6vw, 40px);
+  font: 500 clamp(14px, 1.15vw, 17px)/1.4 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: .24em; text-transform: uppercase;
+}
+.kategorien a {
+  padding: 4px 6px; color: var(--leise); text-decoration: none;
+  transition: color .3s ease, text-shadow .3s ease;
+}
+/* Kleiner Unterstrich unter jeder Kategorie; bei der gewählten länger und heller. */
+.kategorien a { position: relative; }
+.kategorien a::after {
+  content: ""; position: absolute; left: calc(50% - .12em); bottom: 0;
+  width: 14px; height: 1px; transform: translateX(-50%);
+  background: currentColor; opacity: .55;
+  transition: width .3s ease, opacity .3s ease;
+}
+.kategorien a:hover::after, .kategorien a[aria-current]::after { width: 28px; opacity: .9; }
+.kategorien a:hover, .kategorien a[aria-current] {
+  color: #F6EEE2;
+  text-shadow: 0 0 6px rgb(255 226 186 / .4), 0 0 20px rgb(255 180 110 / .35);
+}
+
+.instagram { display: grid; place-items: center; width: 48px; height: 48px; }
+.instagram svg {
+  width: 30px; fill: none; stroke: currentColor; stroke-width: 1.5;
+  transition: transform .3s ease;
+}
+.instagram .punkt { fill: currentColor; stroke: none; }
+.instagram:hover svg { transform: scale(1.1); }
+/* Schwebender Instagram-Knopf: unten rechts, gut mit dem Daumen erreichbar,
+   hält Abstand zu Notch und Home-Leiste. Nur das Zeichen, ohne Kreis; ein weicher
+   dunkler Schatten hält es auch über hellen Fotos lesbar. Die Großansicht liegt darüber. */
+.instagram.schwebend {
+  position: fixed; z-index: 40;
+  right: calc(14px + env(safe-area-inset-right));
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  width: 50px; height: 50px;
+  color: var(--schrift);
+  opacity: .85; transition: opacity .3s ease;
+}
+.instagram.schwebend svg {
+  width: 28px;
+  filter: drop-shadow(0 0 2px rgb(0 0 0 / .9)) drop-shadow(0 1px 8px rgb(0 0 0 / .7));
+}
+.instagram.schwebend:hover { opacity: 1; }
+.instagram:focus-visible { outline: 2px solid var(--schrift); outline-offset: 3px; }
+.fuss {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 28px;
+  padding: 72px var(--rand) 40px; color: var(--leise); font-size: 15px;
+}
+.fuss .instagram { flex-basis: 100%; height: 56px; color: var(--schrift); }
+.fuss a { text-decoration: none; }
+.fuss a:hover { color: var(--schrift); text-decoration: underline; }
+
+/* Impressum und Datenschutz */
+.textseite { max-width: calc(66ch + 2 * var(--rand)); overflow-wrap: break-word; }
+.textseite h1 { margin: 32px 0 8px; font-size: 30px; font-weight: 400; }
+.textseite h2 { margin: 36px 0 6px; font-size: 19px; font-weight: 400; }
+.textseite p { margin: 0 0 12px; }
+.textseite p, .textseite address { color: #CFC6B9; font-style: normal; }
+.textseite a { text-underline-offset: 3px; }
+
+/* Galerie: wie eine Ausstellung, ein oder zwei Fotos pro Reihe.
+   galerie.js bildet die Reihen; --r ist das Seitenverhältnis, --w die Breite. */
+.galerie { display: grid; gap: clamp(90px, 11vw, 190px); padding: clamp(16px, 3vw, 48px) 0 40px; }
+.reihe { display: flex; justify-content: space-between; align-items: flex-start; }
+.reihe.solo { justify-content: flex-start; }
+.reihe.solo.rechts { justify-content: flex-end; }
+.werk { margin: 0; width: min(var(--w), 86vh * var(--r)); }
+.reihe:not(.solo) .werk:last-child { margin-top: clamp(60px, 9vw, 150px); }
+.reihe.rechts:not(.solo) .werk:first-child { margin-top: clamp(60px, 9vw, 150px); }
+.reihe.rechts:not(.solo) .werk:last-child { margin-top: 0; }
+.foto {
+  position: relative; display: block; width: 100%;
+  isolation: isolate; /* das Licht bleibt hinter dem Foto */
+  aspect-ratio: var(--r);
+  padding: 0; border: 0; background: none;
+  cursor: zoom-in;
+  top: 0; transition: top .6s ease;
+}
+/* Das Schweben: Licht wie von einer Lampe hinter dem Foto. galerie.js berechnet
+   es für jedes Foto aus dessen Farben (Leinwand .licht). Sie reicht 60 % der
+   Fotobreite über jeden Rand hinaus; oben/unten gleich weit (deshalb × --r). */
+.licht {
+  position: absolute; z-index: -1; pointer-events: none;
+  left: -60%; right: -60%;
+  top: calc(-60% * var(--r)); bottom: calc(-60% * var(--r));
+  width: 220%; height: calc(100% + 120% * var(--r));
+  opacity: 0; transition: opacity .8s ease;
+}
+.licht.an { opacity: .92; }
+.foto:hover .licht.an { opacity: 1; }
+.foto img {
+  position: relative; z-index: 1; display: block; width: 100%; height: 100%;
+  outline: 1px solid rgb(255 255 255 / .07); outline-offset: -1px;
+}
+.foto:hover { top: -6px; }
+.werk figcaption { position: relative; margin-top: 30px; color: var(--leise); font-size: 15px; }
+.werk figcaption b { color: var(--schrift); font-weight: 400; }
+
+/* Eigene Seite eines Fotos (foto/….html) */
+.einzeln { display: flex; flex-direction: column; align-items: center; padding-top: clamp(8px, 2vw, 28px); }
+.einzeln figure { margin: 0; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.einzeln .foto { width: min(100%, (100vh - 240px) * var(--r), var(--b) * 1px); cursor: default; }
+.einzeln .foto:hover { top: 0; }
+.einzeln .foto img { height: auto; }
+.angaben { width: min(62ch, 100%); margin-top: 34px; text-align: center; }
+.angaben h1 { margin: 0; font-size: 22px; font-weight: 400; letter-spacing: .02em; }
+.angaben .ort { display: block; color: var(--leise); font-size: 15px; }
+.angaben p { margin: 12px 0 0; white-space: pre-line; color: #CFC6B9; }
+.angaben .urheber { display: block; margin-top: 14px; color: #6F675D; font-size: 13px; letter-spacing: .04em; }
+.angaben .themen { display: block; margin-top: 14px; color: var(--leise); font-size: 15px; }
+.angaben .themen a { color: var(--schrift); text-underline-offset: 4px; text-decoration-color: rgb(234 227 216 / .35); }
+.angaben .themen a:hover { text-decoration-color: currentColor; }
+
+/* Sammelseite eines Themas (thema/….html) */
+.thema-kopf .einleitung { max-width: 60ch; margin: 22px auto 0; color: #CFC6B9; font-size: 16px; }
+
+/* Kurze Vorstellung unten auf der Startseite */
+.ueber {
+  max-width: 54ch; margin: clamp(100px, 12vw, 190px) auto 0; text-align: center;
+  color: #CFC6B9; font-size: 16px; line-height: 1.75;
+}
+.ueber + .themenliste { margin-top: clamp(44px, 5vw, 64px); }
+
+/* Orte & Themen: Links zu allen Sammelseiten, unten auf der Startseite und den Themenseiten */
+.themenliste { max-width: 920px; margin: clamp(90px, 11vw, 180px) auto 0; text-align: center; }
+.themenliste h2 {
+  margin: 0 0 18px; color: var(--leise);
+  font: 500 14px/1.4 "Cormorant Garamond", Georgia, serif; letter-spacing: .24em; text-transform: uppercase;
+}
+.themenliste p { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px clamp(20px, 2.4vw, 34px); margin: 0; font-size: 15px; }
+.themenliste a { color: var(--leise); text-decoration: none; padding: 2px 0; white-space: nowrap; transition: color .3s ease; }
+.themenliste a:hover, .themenliste a[aria-current] { color: var(--schrift); }
+.thema-kopf { text-align: center; margin: clamp(4px, 1.5vw, 20px) 0 clamp(56px, 8vw, 110px); }
+.thema-kopf h1 { margin: 0; font-size: clamp(24px, 2.4vw, 32px); font-weight: 400; letter-spacing: .02em; }
+.thema-kopf p { margin: 6px 0 0; color: var(--leise); font-size: 15px; }
+.sammlung {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(64px, 8vw, 130px) clamp(40px, 6vw, 110px); align-items: start;
+  max-width: 1300px; margin: 0 auto;
+}
+.sammlung .werk { width: auto; }
+.thema .blaettern { margin-top: clamp(72px, 9vw, 140px); }
+
+.blaettern {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px clamp(18px, 3vw, 44px);
+  margin-top: clamp(48px, 6vw, 80px);
+  font: 500 14px/1.4 "Cormorant Garamond", Georgia, serif; letter-spacing: .18em; text-transform: uppercase;
+}
+.blaettern a { padding: 6px 4px; color: var(--leise); text-decoration: none; transition: color .3s ease; }
+.blaettern a:hover { color: #F6EEE2; }
+
+/* Großansicht */
+.ansicht {
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: var(--grund); color: var(--schrift);
+  overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-color: #4A453E var(--grund);
+}
+.ansicht[open] { display: grid; }
+.ansicht figure { margin: auto; padding: 56px 0 32px; }
+.ansicht img {
+  display: block; margin: 0 auto;
+  width: min(100vw - 2 * var(--seite), (100vh - 200px) * var(--r), var(--b) * 1px);
+  aspect-ratio: var(--r);
+  --seite: 84px;
+}
+.ansicht figcaption {
+  width: min(62ch, 100vw - 40px); min-height: 56px;
+  margin: 18px auto 0; text-align: center;
+}
+.ansicht strong { font-weight: 400; font-size: 19px; }
+.ansicht figcaption span { display: block; color: var(--leise); font-size: 15px; }
+.ansicht figcaption p { margin: 10px 0 0; white-space: pre-line; }
+.ansicht figcaption :empty { display: none; }
+.ansicht button {
+  position: fixed; z-index: 1; width: 52px; height: 52px;
+  border: 0; border-radius: 50%; background: rgb(8 8 8 / .6);
+  color: inherit; font: 34px/1 Georgia, serif; cursor: pointer;
+}
+.ansicht button:hover { background: #2A2723; }
+.zu { top: 12px; right: 16px; }
+.zurueck { left: 16px; top: calc(50% - 26px); }
+.weiter { right: 16px; top: calc(50% - 26px); }
+
+@media (max-width: 640px) {
+  /* Menü auf dem Handy in einer Zeile */
+  .kopf { padding-inline: 12px; }
+  .kategorien { font-size: min(13px, 3.45vw); letter-spacing: .12em; gap: 4px 12px; }
+  .kategorien a { padding: 4px 2px; }
+  .galerie, .reihe { display: flex; flex-direction: column; gap: 64px; }
+  .reihe .werk { width: 100%; margin: 0 !important; }
+  .reihe .werk.hoch { width: 82%; }
+  .reihe .werk.versetzt { align-self: flex-end; }
+  .werk figcaption { margin-top: 18px; }
+  .ansicht img { --seite: 0px; }
+  .zurueck, .weiter { top: auto; bottom: 12px; }
+  .ansicht figure { padding-bottom: 76px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto, .licht { transition: none; }
+  .foto:hover { top: 0; }
+}
