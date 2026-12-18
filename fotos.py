@@ -23,6 +23,8 @@ TEXTE = BASIS / "texte.ini"
 UMBENENNUNG = BASIS / "umbenennung.txt"  # alte Dateinamen der Originale, bleibt nur auf dem PC
 THEMEN_TEXTE = BASIS / "themen.ini"  # Einleitungen für die Sammelseiten
 VORSCHAU = DOCS / "vorschau.jpg"  # Bild für Link-Vorschauen (WhatsApp, Facebook …)
+# Logo (A-M-Monogramm) für Browser-Tab, Google und Handy-Startbildschirm
+LOGOS = {DOCS / n for n in ("favicon-96.png", "logo-192.png", "logo-512.png", "apple-touch-icon.png")}
 SEITEN = DOCS / "foto"            # eine eigene Seite je Foto (für Google)
 ADRESSE = "https://atelier-musiol.de"
 URHEBER = "Atelier Musiol"
@@ -227,7 +229,7 @@ FALSCH_ABGELEGT = (ENDUNGEN - {".webp"}) | {
 def falsch_abgelegt():
     """Fotos, die im Ordner docs liegen statt in originale."""
     return sorted(p for p in DOCS.rglob("*")
-                  if p.is_file() and p != VORSCHAU and (p.suffix.lower() in FALSCH_ABGELEGT
+                  if p.is_file() and p != VORSCHAU and p not in LOGOS and (p.suffix.lower() in FALSCH_ABGELEGT
                                       or (p.suffix.lower() == ".webp" and p.parent != BILDER)))
 
 
@@ -281,6 +283,10 @@ def seitenkopf(titel, beschreibung, url, bild, b, h, bild_alt, json_ld):
 <meta name="theme-color" content="#080808">
 <link rel="preload" href="../schrift/pinyon-script.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../schrift/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/logo-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
