@@ -161,8 +161,16 @@ a { color: inherit; text-underline-offset: 6px; }
   outline: 1px solid rgb(255 255 255 / .07); outline-offset: -1px;
 }
 .foto:hover { top: -6px; }
-.werk figcaption { position: relative; margin-top: 30px; color: var(--leise); font-size: 15px; }
-.werk figcaption b { color: var(--schrift); font-weight: 400; }
+/* Bildunterschrift wie ein Ausstellungsschild: Titel gesperrt in Großbuchstaben
+   (wie das Menü), der Ort ruhig darunter, beides in Cormorant Garamond. */
+.werk figcaption, .angaben, .ansicht figcaption { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; }
+.werk figcaption { position: relative; margin-top: 30px; color: var(--leise); line-height: 1.5; }
+.werk figcaption b, .ansicht strong, .angaben h1 {
+  display: block; color: var(--schrift); font-weight: 500;
+  letter-spacing: .2em; text-transform: uppercase;
+}
+.werk figcaption b { font-size: 15px; }
+.werk figcaption .ort { display: block; margin-top: 4px; font-size: 17px; letter-spacing: .04em; }
 
 /* Eigene Seite eines Fotos (foto/….html) */
 .einzeln { display: flex; flex-direction: column; align-items: center; padding-top: clamp(8px, 2vw, 28px); }
@@ -171,9 +179,9 @@ a { color: inherit; text-underline-offset: 6px; }
 .einzeln .foto:hover { top: 0; }
 .einzeln .foto img { height: auto; }
 .angaben { width: min(62ch, 100%); margin-top: 34px; text-align: center; }
-.angaben h1 { margin: 0; font-size: 22px; font-weight: 400; letter-spacing: .02em; }
-.angaben .ort { display: block; color: var(--leise); font-size: 15px; }
-.angaben p { margin: 12px 0 0; white-space: pre-line; color: #CFC6B9; }
+.angaben h1 { margin: 0; font-size: 20px; line-height: 1.4; }
+.angaben .ort { display: block; margin-top: 6px; color: var(--leise); font-size: 19px; letter-spacing: .04em; }
+.angaben p { margin: 12px 0 0; white-space: pre-line; color: #CFC6B9; font-size: 19px; }
 .angaben .urheber { display: block; margin-top: 14px; color: #6F675D; font-size: 13px; letter-spacing: .04em; }
 .angaben .themen { display: block; margin-top: 14px; color: var(--leise); font-size: 15px; }
 .angaben .themen a { color: var(--schrift); text-underline-offset: 4px; text-decoration-color: rgb(234 227 216 / .35); }
@@ -237,9 +245,9 @@ a { color: inherit; text-underline-offset: 6px; }
   width: min(62ch, 100vw - 40px); min-height: 56px;
   margin: 18px auto 0; text-align: center;
 }
-.ansicht strong { font-weight: 400; font-size: 19px; }
-.ansicht figcaption span { display: block; color: var(--leise); font-size: 15px; }
-.ansicht figcaption p { margin: 10px 0 0; white-space: pre-line; }
+.ansicht strong { font-size: 16px; line-height: 1.4; }
+.ansicht figcaption span { display: block; margin-top: 4px; color: var(--leise); font-size: 18px; letter-spacing: .04em; }
+.ansicht figcaption p { margin: 10px 0 0; white-space: pre-line; font-size: 19px; }
 .ansicht figcaption :empty { display: none; }
 .ansicht button {
   position: fixed; z-index: 1; width: 52px; height: 52px;

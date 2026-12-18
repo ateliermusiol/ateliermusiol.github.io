@@ -74,7 +74,10 @@ function baueWerk(pos, breite) {
     const zeile = document.createElement("figcaption");
     const titel = document.createElement("b");
     titel.textContent = foto.titel;
-    zeile.append(titel, foto.titel && foto.ort ? " · " : "", foto.ort);
+    const ort = document.createElement("span");
+    ort.className = "ort";
+    ort.textContent = foto.ort;
+    zeile.append(titel, ort);
     werk.append(zeile);
   }
   return werk;

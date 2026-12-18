@@ -484,7 +484,7 @@ def themenseiten_erzeugen(liste):
                    "image": [bild_daten(f, name_fuer_google(f)) for f in fotos]}
         werke = ""
         for nr, f in enumerate(fotos):
-            ort = f' <span class="ort">· {e(f["ort"])}</span>' if f["ort"] else ""
+            ort = f' <span class="ort">{e(f["ort"])}</span>' if f["ort"] else ""
             werke += f"""
     <figure class="werk">
       <a class="foto" href="../{f['seite']}" style="--r: {f['b'] / f['h']:.5f}">
