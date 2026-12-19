@@ -350,7 +350,10 @@ def bild_daten(f, name):
              "contentUrl": f"{ADRESSE}/{f['gross']}", "thumbnailUrl": f"{ADRESSE}/{f['klein']}",
              "width": f["b"], "height": f["h"], "url": f"{ADRESSE}/{f['seite']}",
              "creator": {"@type": "Person", "name": URHEBER, "url": f"{ADRESSE}/"},
-             "creditText": URHEBER, "copyrightNotice": f"© {URHEBER}"}
+             "creditText": URHEBER, "copyrightNotice": f"© {URHEBER}",
+             # Nutzungsrechte: Hinweis zum Urheberrecht und wie man anfragt (Impressum)
+             "license": f"{ADRESSE}/impressum.html#urheberrecht",
+             "acquireLicensePage": f"{ADRESSE}/impressum.html#urheberrecht"}
     if f["ort"]:
         daten["contentLocation"] = {"@type": "Place", "name": f["ort"]}
     if f["themen"]:
