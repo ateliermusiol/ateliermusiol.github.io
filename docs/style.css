@@ -1,0 +1,370 @@
+@font-face {
+  font-family: "MusiolFein";   /* Pinyon Script, nur „Musiol“: etwas feiner und flacher gezeichnet */
+  src: url("schrift/musiol-fein.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("schrift/cormorant-garamond.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("schrift/cormorant-garamond-kursiv.woff2") format("woff2");
+  font-weight: 500; font-style: italic;
+  font-display: swap;
+}
+
+html, body { overflow-x: hidden; overflow-x: clip; }
+
+:root {
+  color-scheme: dark;
+  --grund: #080808;      /* Hintergrund der Seite */
+  --schrift: #EAE3D8;
+  --leise: #A79D8F;
+  --rand: clamp(20px, 5vw, 88px);
+  --akzent: #E0875A;     /* Kupfer: gewählte Kategorie, Strich über Bildtiteln, Orte, Pfeile */
+  --ruhig: #A0978A;      /* nicht gewählte Kategorien */
+  --antiqua: "Cormorant Garamond", Georgia, serif;
+}
+
+html { scrollbar-color: #4A453E var(--grund); }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--grund);
+  color: var(--schrift);
+  font: 17px/1.6 Optima, Candara, "Gill Sans", "Segoe UI", sans-serif;
+}
+
+main { flex: 1; padding: 0 var(--rand); }
+
+a { color: inherit; text-underline-offset: 6px; }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.unsichtbar {
+  position: absolute; width: 1px; height: 1px; margin: 0;
+  overflow: hidden; clip-path: inset(50%);
+}
+
+/* Kopf und Fuß */
+.kopf {
+  display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 1.3vw, 18px);
+  padding: clamp(36px, 6vw, 80px) var(--rand) clamp(28px, 4vw, 56px);
+}
+/* Name: groß „Musiol“, darin klein in Kupfer „Atelier“ in der Lücke zwischen M und l. */
+.name {
+  display: block; isolation: isolate; padding-inline: .12em; text-align: center;
+  font: min(27vw, clamp(96px, 12vw, 184px))/1 "MusiolFein", cursive;
+  color: #FFF4EA; text-decoration: none; white-space: nowrap;
+}
+.name .atelier {
+  --f: .125; --s: .42em;   /* Größe im Verhältnis zu „Musiol“, Buchstabenabstand */
+  position: absolute; z-index: 1; transform: translateX(-50%) skewX(-27deg);   /* geneigt passend zum Schwung von „Musiol“ */
+  left: calc(1.85em / var(--f) + var(--s) / 2); top: calc(.265em / var(--f) - .8185em);
+  font: 500 calc(var(--f) * 1em)/1 var(--antiqua); letter-spacing: var(--s); text-transform: uppercase; color: #DDA283;
+}
+.name .musiol {
+  display: block; position: relative; left: -.1475em; line-height: .98; margin-bottom: -.08em;   /* so stehen die sichtbaren Buchstaben genau mittig */
+  filter: drop-shadow(.006em .03em .022em rgb(0 0 0 / .7));
+}
+/* Zartes, warmes Wandlicht hinter dem Namen: seine Mitte liegt genau hinter der Mitte der Buchstaben */
+.name::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: .52em; width: 6em; height: 2.5em; transform: translate(-50%, -50%); pointer-events: none;
+  background: radial-gradient(closest-side, rgb(230 136 82 / .42), rgb(216 122 68 / .29) 22%, rgb(198 104 54 / .16) 45%, rgb(176 88 44 / .055) 70%, transparent);
+}
+.name { position: relative; }
+/* Knopf oben links zurück zur Galerie: klein, gedeckt, mit feinem Pfeil wie am Foto */
+.kopf { position: relative; }
+.galerie-knopf {
+  position: absolute; z-index: 5;
+  top: calc(clamp(10px, 1.6vw, 22px) + env(safe-area-inset-top));
+  left: calc(clamp(10px, 2vw, 32px) + env(safe-area-inset-left));
+  display: flex; align-items: center; gap: 9px; padding: 8px 6px;
+  font: 500 12px/1 var(--antiqua);
+  letter-spacing: .3em; text-transform: uppercase; text-decoration: none;
+  color: var(--ruhig);
+  transition: color .3s ease;
+}
+.galerie-knopf svg { width: 6px; height: 22px; overflow: visible; }
+.galerie-knopf polyline { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.galerie-knopf:hover, .galerie-knopf:focus-visible { color: var(--akzent); }
+
+/* Kategorien: schlichte Antiqua in Großbuchstaben als Gegenstück zur Schreibschrift */
+.kategorien {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px clamp(20px, 3vw, 48px);
+  font: 500 clamp(13px, 1vw, 15.5px)/1.4 var(--antiqua);
+  letter-spacing: .3em; text-transform: uppercase;
+}
+.kategorien a {
+  --luft: 6px; --sperre: .3em;   /* Innenabstand und Buchstabenabstand, für den Strich */
+  padding: 4px var(--luft) 10px; color: var(--ruhig); text-decoration: none;
+  transition: color .3s ease;
+}
+/* Nur die gewählte Kategorie hat einen Strich, genau so breit wie das Wort. */
+.kategorien a { position: relative; }
+.kategorien a::after {
+  content: ""; position: absolute; left: var(--luft); right: calc(var(--luft) + var(--sperre)); bottom: 0;
+  height: 2px; background: linear-gradient(180deg, #DB9A78, #BF7855);
+  opacity: 0; transition: opacity .3s ease;
+}
+.kategorien a[aria-current]::after { opacity: 1; }
+.kategorien a:hover, .kategorien a[aria-current] { color: var(--akzent); }
+/* Kupfer mit leichtem Metallton: über das ganze Wort gleich, nur von der Ober- zur Unterkante
+   der Buchstaben minimal dunkler, wie Licht von oben auf mattem Metall. */
+.kategorien { --kupferglanz: linear-gradient(180deg, #E3A584 calc(4px + .3em), #C67F5C calc(4px + 1.1em)); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .kategorien a:hover, .kategorien a[aria-current] {
+    background: var(--kupferglanz); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+}
+
+.instagram { display: grid; place-items: center; width: 48px; height: 48px; }
+.instagram svg {
+  width: 30px; fill: none; stroke: currentColor; stroke-width: 1.5;
+  transition: transform .3s ease;
+}
+.instagram .punkt { fill: currentColor; stroke: none; }
+.instagram:hover svg { transform: scale(1.1); }
+/* Kupfer wie die gewählte Kategorie: ein sanfter Metallverlauf, ausgestanzt in der Form des Zeichens. Das SVG selbst
+   bleibt unsichtbar stehen und hält nur den Platz. */
+.instagram { --groesse: 30px; }
+.instagram svg { visibility: hidden; grid-area: 1 / 1; }
+.instagram::before {
+  content: ""; grid-area: 1 / 1; width: var(--groesse); height: var(--groesse);
+  background: linear-gradient(155deg, #EDB597 6%, #D99570 28%, #B06C4A 46%, #E6A988 56%, #C47F5B 74%, #DE9D7A 94%);
+  --zeichen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='5.5'/%3E%3Ccircle cx='12' cy='12' r='4.6'/%3E%3Ccircle cx='17.4' cy='6.6' r='1.2' fill='%23000' stroke='none'/%3E%3C/svg%3E");
+  -webkit-mask: var(--zeichen) center / contain no-repeat; mask: var(--zeichen) center / contain no-repeat;
+  transition: transform .3s ease, filter .3s ease;
+}
+.instagram:hover::before { transform: scale(1.1); filter: brightness(1.15); }
+/* Schwebender Instagram-Knopf: unten rechts, gut mit dem Daumen erreichbar,
+   hält Abstand zu Notch und Home-Leiste. Nur das Zeichen, ohne Kreis; ein weicher
+   dunkler Schatten hält es auch über hellen Fotos lesbar. Das Vollbild liegt darüber. */
+.instagram.schwebend {
+  position: fixed; z-index: 40;
+  right: calc(14px + env(safe-area-inset-right));
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  width: 50px; height: 50px;
+  --groesse: 28px;
+  opacity: .95; transition: opacity .3s ease;
+  filter: drop-shadow(0 0 2px rgb(0 0 0 / .9)) drop-shadow(0 1px 8px rgb(0 0 0 / .7));
+}
+.instagram.schwebend:hover { opacity: 1; }
+.instagram:focus-visible { outline: 2px solid var(--schrift); outline-offset: 3px; }
+.fuss {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 28px;
+  padding: 72px var(--rand) 40px; color: var(--leise); text-align: center; text-wrap: balance; font: 500 18px/1.6 var(--antiqua);
+}
+.fuss .instagram { flex-basis: 100%; height: 56px; }
+.fuss a { text-decoration: none; }
+.fuss a:hover { color: var(--schrift); text-decoration: underline; }
+
+/* Impressum und Datenschutz */
+.textseite { max-width: calc(66ch + 2 * var(--rand)); overflow-wrap: break-word; }
+.textseite h1 { margin: 32px 0 8px; font-size: 30px; font-weight: 400; }
+.textseite h2 { margin: 36px 0 6px; font-size: 19px; font-weight: 400; }
+.textseite p { margin: 0 0 12px; }
+.textseite p, .textseite address { color: #CFC6B9; font-style: normal; }
+.textseite a { text-underline-offset: 3px; }
+
+/* Galerie: wie eine Ausstellung, ein oder zwei Fotos pro Reihe.
+   galerie.js bildet die Reihen; --r ist das Seitenverhältnis, --w die Breite. */
+.galerie { display: grid; gap: clamp(90px, 11vw, 190px); padding: clamp(16px, 3vw, 48px) 0 40px; }
+.reihe { display: flex; justify-content: space-between; align-items: flex-start; }
+.reihe.solo { justify-content: flex-start; }
+.reihe.solo.rechts { justify-content: flex-end; }
+.werk { margin: 0; width: min(var(--w), 86vh * var(--r)); }
+.reihe:not(.solo) .werk:last-child { margin-top: clamp(60px, 9vw, 150px); }
+.reihe.rechts:not(.solo) .werk:first-child { margin-top: clamp(60px, 9vw, 150px); }
+.reihe.rechts:not(.solo) .werk:last-child { margin-top: 0; }
+.foto {
+  position: relative; display: block; width: 100%;
+  isolation: isolate; /* das Licht bleibt hinter dem Foto */
+  aspect-ratio: var(--r);
+  padding: 0; border: 0; background: none;
+  cursor: zoom-in;
+  top: 0; transition: top .6s ease;
+}
+/* Das Schweben: farbiges Licht hinter dem Foto, auf das es einen weichen Schatten wirft.
+   licht.js berechnet beides für jedes Foto aus dessen Farben (Leinwand .licht). Sie reicht 60 % der
+   Fotobreite über jeden Rand hinaus; oben/unten gleich weit (deshalb × --r). */
+.licht {
+  position: absolute; z-index: -1; pointer-events: none;
+  left: -60%; right: -60%;
+  top: calc(-60% * var(--r)); bottom: calc(-60% * var(--r));
+  width: 220%; height: calc(100% + 120% * var(--r));
+  opacity: 0; transition: opacity .8s ease;
+}
+.licht.an { opacity: .92; }
+.foto:hover .licht.an { opacity: 1; }
+.foto picture { display: contents; }
+.foto img {
+  position: relative; z-index: 1; display: block; width: 100%; height: 100%;
+  /* unscharfe Mini-Fassung, bis das Foto geladen ist */
+  background-size: 100% 100%; background-repeat: no-repeat;
+  /* feine helle Oberkante, als fiele Licht von oben auf das Foto (liegt außerhalb des Bildes) */
+  box-shadow: 0 -1px 0 rgb(255 244 232 / .38), 0 0 0 .5px rgb(255 244 232 / .12);
+}
+.foto:hover { top: -6px; }
+/* Bildunterschrift wie ein Schild im Museum: Titel kursiv, darunter der Ort klein und gesperrt. */
+.werk figcaption, .angaben { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; }
+.werk figcaption { position: relative; margin-top: 44px; color: var(--leise); line-height: 1.5; }
+/* Kurzer Kupferstrich über jedem Bildtitel */
+.werk figcaption::before, .angaben::before {
+  content: ""; display: block; width: 44px; height: 2px; margin-bottom: 14px; background: var(--akzent);
+}
+.angaben::before { margin-inline: auto; }
+.werk figcaption b, .angaben h1 {
+  display: block; color: var(--schrift);
+  font: italic 500 24px/1.3 var(--antiqua); letter-spacing: .01em;
+}
+.werk figcaption .ort, .angaben .ort {
+  display: block; margin-top: 7px; color: var(--akzent);
+  font-size: 13px; letter-spacing: .26em; text-transform: uppercase;
+}
+
+/* Eigene Seite eines Fotos (foto/….html) */
+.einzeln { display: flex; flex-direction: column; align-items: center; padding-top: clamp(8px, 2vw, 28px); }
+.einzeln figure { margin: 0; width: 100%; display: flex; flex-direction: column; align-items: center; }
+/* Kleinerer Kopf, damit das Foto mehr Platz bekommt */
+.kopf:has(+ .einzeln) { gap: 10px; padding-top: clamp(16px, 2vw, 32px); padding-bottom: clamp(10px, 1.6vw, 24px); }
+.kopf:has(+ .einzeln) .name { font-size: clamp(66px, 6vw, 100px); }
+.kopf:has(+ .einzeln) .atelier { --f: .135; --s: .24em; }
+/* --platz: so hoch darf das Foto sein, damit vom Namen bis „Foto: Atelier Musiol“
+   alles auf einen Bildschirm passt (vollbild.js misst das aus). */
+.einzeln .foto { width: min(100%, var(--platz, 100vh - 240px) * var(--r), var(--b) * 1px); cursor: default; }
+.einzeln .foto:hover { top: 0; }
+.einzeln .foto img { height: auto; }
+.angaben { width: min(62ch, 100%); margin-top: 44px; text-align: center; }
+
+/* Pfeile zum Blättern links und rechts vom Foto: so fein wie der Strich unter dem Namen */
+.einzeln .foto { --pfeil-abstand: clamp(14px, 2.6vw, 48px); }
+.pfeil {
+  position: absolute; z-index: 2; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 40px; height: 84px;
+  color: var(--akzent); cursor: pointer;
+  transition: color .3s ease, filter .3s ease;
+}
+.pfeil.zurueck { right: calc(100% + var(--pfeil-abstand)); }
+.pfeil.weiter { left: calc(100% + var(--pfeil-abstand)); }
+.pfeil svg { width: 11px; height: 44px; overflow: visible; }
+.pfeil polyline { fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.pfeil:hover, .pfeil:focus-visible {
+  color: #F6EEE2;
+  filter: drop-shadow(0 0 3px rgb(255 226 186 / .55)) drop-shadow(0 0 10px rgb(255 180 110 / .4));
+}
+@media (min-width: 641px) {
+  /* Platz für die Pfeile neben dem Foto lassen */
+  .einzeln .foto { width: min(100%, 100% - 2 * (40px + var(--pfeil-abstand)) + 2 * var(--rand), var(--platz, 100vh - 240px) * var(--r), var(--b) * 1px); }
+}
+.angaben h1 { margin: 0; font-size: 30px; }
+.angaben p { margin: 12px 0 0; white-space: pre-line; color: #CFC6B9; font-size: 19px; }
+/* „Foto: Atelier Musiol“ und das Instagram-Zeichen stehen zusammen genau in der Mitte
+   (rechts wird der unsichtbare Rand der Tippfläche abgezogen). */
+.angaben .urheber { display: flex; justify-content: center; align-items: center; margin-top: 14px; color: #6F675D; font-size: 13px; letter-spacing: .04em; line-height: 30px; }
+.angaben .urheber .instagram.klein { margin: 0 -6.5px 0 4px; }
+.angaben .themen a { white-space: nowrap; }
+.instagram.klein { --groesse: 17px; width: 30px; height: 30px; }
+.instagram.klein svg { width: 17px; }
+.angaben .themen { display: block; margin-top: 14px; color: var(--leise); font-size: 15px; }
+.angaben .themen a { color: var(--schrift); text-underline-offset: 4px; text-decoration-color: var(--akzent); }
+.angaben .themen a:hover { text-decoration-color: currentColor; }
+
+/* Sammelseite eines Themas (thema/….html) */
+.thema-kopf .einleitung { max-width: 60ch; margin: 22px auto 0; color: #CFC6B9; font-size: 19px; }
+
+/* Kurze Vorstellung unten auf der Startseite */
+.ueber {
+  max-width: 54ch; margin: clamp(100px, 12vw, 190px) auto 0; text-align: center;
+  color: #CFC6B9; font: 500 20px/1.75 var(--antiqua);
+}
+.ueber + .themenliste { margin-top: clamp(44px, 5vw, 64px); }
+
+/* Orte & Themen: Links zu allen Sammelseiten, unten auf der Startseite und den Themenseiten */
+.themenliste { max-width: 920px; margin: clamp(90px, 11vw, 180px) auto 0; text-align: center; }
+.themenliste h2 {
+  margin: 0 0 18px; color: var(--akzent);
+  font: 500 13px/1.4 var(--antiqua); letter-spacing: .3em; text-transform: uppercase;
+}
+.themenliste p { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px clamp(20px, 2.4vw, 34px); margin: 0; font: 500 18px/1.6 var(--antiqua); }
+.themenliste a { color: var(--leise); text-decoration: none; padding: 2px 0; white-space: nowrap; transition: color .3s ease; }
+.themenliste a:hover, .themenliste a[aria-current] { color: var(--akzent); }
+.thema-kopf { text-align: center; margin: clamp(4px, 1.5vw, 20px) 0 clamp(56px, 8vw, 110px); }
+.thema-kopf h1 { margin: 0; font: italic 500 clamp(28px, 2.6vw, 38px)/1.3 var(--antiqua); letter-spacing: .01em; }
+.thema-kopf p { margin: 6px 0 0; color: var(--leise); font: 500 18px/1.6 var(--antiqua); }
+.sammlung {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(64px, 8vw, 130px) clamp(40px, 6vw, 110px); align-items: start;
+  max-width: 1300px; margin: 0 auto;
+}
+.sammlung .werk { width: auto; }
+.thema .blaettern { margin-top: clamp(72px, 9vw, 140px); }
+
+.blaettern {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px clamp(18px, 3vw, 44px);
+  margin-top: clamp(48px, 6vw, 80px);
+  font: 500 14px/1.4 "Cormorant Garamond", Georgia, serif; letter-spacing: .18em; text-transform: uppercase;
+}
+.blaettern a { padding: 6px 4px; color: var(--leise); text-decoration: none; transition: color .3s ease; }
+.blaettern a:hover { color: #F6EEE2; }
+
+/* Vollbild auf den Foto-Seiten (vollbild.js): Foto auf Schwarz, so groß es passt */
+.einzeln .foto img { cursor: zoom-in; }
+.vollbild {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: #000; color: var(--schrift);
+  place-items: center; cursor: zoom-out;
+}
+.vollbild[open] { display: grid; }
+.vollbild::backdrop { background: #000; }
+.vollbild img { display: block; max-width: 100vw; max-height: 100vh; max-height: 100dvh; width: auto; height: auto; }
+.vollbild .zu {
+  position: fixed; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right));
+  width: 48px; height: 48px; border: 0; border-radius: 50%;
+  background: rgb(8 8 8 / .55); color: inherit; font: 32px/1 Georgia, serif; cursor: pointer;
+}
+.vollbild .zu:hover { background: #2A2723; }
+
+@media (max-width: 640px) {
+  .galerie-knopf { font-size: 11px; letter-spacing: .2em; gap: 7px; }
+  .galerie-knopf svg { height: 18px; }
+  .kopf:has(.galerie-knopf) { padding-top: 46px; }
+  .kopf:has(+ .einzeln) { gap: 6px; padding-top: 20px; }   /* „Galerie“ steht links neben dem kleinen Namen */
+  /* Handy: Pfeile links und rechts neben dem Titel unter dem Foto */
+  .pfeil { top: calc(100% + 48px); width: 40px; height: 56px; }
+  /* immer am Bildschirmrand, egal wie breit das Foto ist (das Foto steht mittig) */
+  .pfeil.zurueck { right: auto; left: calc(50% - 50vw + 6px); }
+  .pfeil.weiter { left: auto; right: calc(50% - 50vw + 6px); }
+  /* „Weitere Fotos:“ in eine eigene Zeile, darunter jedes Thema in einer eigenen Zeile */
+  .angaben .themen .vorsatz, .angaben .themen a { display: block; width: fit-content; margin-inline: auto; }
+  .angaben .themen a { margin-top: 4px; }
+  .angaben .themen .trenner { display: none; }
+  .pfeil svg { width: 8px; height: 32px; }
+  .einzeln .angaben { padding-inline: 32px; }
+  /* Menü auf dem Handy in einer Zeile */
+  .kopf { padding-inline: 12px; }
+  .kategorien { font-size: min(13px, 3.4vw); letter-spacing: .13em; gap: 4px 11px; }
+  .kategorien a { --luft: 2px; --sperre: .13em; padding-bottom: 8px; }
+  .galerie, .reihe { display: flex; flex-direction: column; gap: 64px; }
+  .reihe .werk { width: 100%; margin: 0 !important; }
+  .reihe .werk.hoch { width: 82%; }
+  .reihe .werk.versetzt { align-self: flex-end; }
+  .werk figcaption { margin-top: 34px; }
+}
+
+/* Gesperrte Schrift hat hinter dem letzten Buchstaben noch Abstand; links gleich viel, dann sitzt sie genau mittig */
+@media (min-width: 641px) { .kategorien { padding-left: .3em; } }
+.angaben .ort { padding-left: .26em; } .themenliste h2 { padding-left: .3em; } .blaettern { padding-left: .18em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .foto, .licht { transition: none; }
+  .foto:hover { top: 0; }
+}
